@@ -83,6 +83,110 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+        /* Icon Island Floating Dock & Popovers */
+        .island-popover {
+            transform-origin: bottom center;
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            display: none;
+        }
+        .island-popover.open {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .island-rec-pulse {
+            animation: islandPulse 1.2s infinite;
+        }
+        @keyframes islandPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .timer-ring-progress {
+            transition: stroke-dashoffset 0.3s linear;
+        }
+        /* Minimalist thought-bubble suggestion chip for Note Space */
+        .note-thought-bubble {
+            position: relative;
+            border-radius: 9999px;
+            box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.25);
+        }
+        .note-thought-bubble::after {
+            content: '';
+            position: absolute;
+            left: 18px;
+            bottom: -6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: inherit;
+            border-right: inherit;
+            border-bottom: inherit;
+            transform: rotate(45deg);
+        }
+        .note-quote-highlight {
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35), 0 0 18px rgba(16, 185, 129, 0.25);
+            transition: box-shadow 0.45s ease;
+        }
+        /* Glossy white Icon Island dock with uniform button proportions */
+        .island-dock-glossy {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 58%, #eef2ff 100%);
+            box-shadow:
+                0 20px 44px -10px rgba(2, 6, 23, 0.42),
+                0 6px 16px -4px rgba(15, 23, 42, 0.2),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+                inset 0 -2px 4px rgba(148, 163, 184, 0.22);
+        }
+        .island-btn-glossy {
+            position: relative;
+            overflow: hidden;
+            height: 2.75rem;
+            min-width: 7.25rem;
+            padding: 0 1.15rem;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            color: #1e293b;
+            border: 1px solid rgba(148, 163, 184, 0.38);
+            box-shadow:
+                0 4px 10px -2px rgba(15, 23, 42, 0.14),
+                inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+                inset 0 -1.5px 2px rgba(148, 163, 184, 0.25);
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .island-btn-glossy::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 46%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+        .island-btn-glossy:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 8px 16px -4px rgba(99, 102, 241, 0.22),
+                inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+                inset 0 -1.5px 2px rgba(148, 163, 184, 0.28);
+        }
+        .island-btn-glossy.is-active {
+            background: linear-gradient(180deg, #4f46e5 0%, #3730a3 100%);
+            color: #ffffff;
+            border-color: rgba(129, 140, 248, 0.7);
+            box-shadow:
+                0 10px 22px -6px rgba(79, 70, 229, 0.55),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+        }
+        @media (max-width: 639px) {
+            .island-btn-glossy {
+                height: 2.75rem;
+                min-width: 3.15rem;
+                padding: 0 0.85rem;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
@@ -206,6 +310,61 @@
             <!-- Dynamically rendered via JS -->
         </section>
 
+        <!-- Expandable Note Space Section (opened from Hero / Notes action) -->
+        <section id="heroNoteSpaceSection" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/30 overflow-hidden animate-slide-up" aria-label="Note Space">
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                            <path stroke-linecap="round" d="M14 3v5h5M9 13h6M9 17h4" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold leading-tight">Note Space</h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Live writing detection with minimalist thought-bubble suggestions</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="noteSpaceNewBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">+ New</button>
+                    <button id="noteSpaceDownloadBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">↓ .txt</button>
+                    <button id="noteSpaceCloseBtn" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Collapse Note Space">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-5">
+                <!-- Saved Notes Sidebar -->
+                <aside class="flex flex-col gap-2.5 lg:border-r lg:border-slate-200 lg:dark:border-slate-800 lg:pr-5">
+                    <input id="noteSpaceSearch" type="text" placeholder="Filter notes..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+                    <div id="noteSpaceList" class="flex flex-col gap-1 max-h-40 lg:max-h-64 overflow-y-auto"></div>
+                </aside>
+
+                <!-- Writing Canvas + Thought-Bubble Suggestion -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <input id="noteSpaceTitle" type="text" placeholder="Note title..." class="flex-1 min-w-[180px] text-base sm:text-lg font-bold bg-transparent border-b border-slate-200 dark:border-slate-800 pb-1.5 focus:outline-none focus:border-emerald-500" />
+                        <!-- Minimalist Thought Bubble Autocomplete -->
+                        <div id="noteThoughtBubble" class="note-thought-bubble hidden items-center gap-2 px-3.5 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 border border-slate-700/40 dark:border-slate-200 text-xs font-medium">
+                            <span class="text-emerald-400 dark:text-emerald-600 font-semibold">💭</span>
+                            <span id="noteThoughtText" class="truncate max-w-[220px]"></span>
+                            <button id="noteThoughtAccept" type="button" class="px-2 py-0.5 rounded-full bg-white/15 dark:bg-slate-900/10 hover:bg-white/25 dark:hover:bg-slate-900/20 text-[10px] font-bold uppercase tracking-wider transition">Tab</button>
+                        </div>
+                    </div>
+
+                    <textarea id="noteSpaceContent" rows="7" placeholder="Start typing... try 'summary', 'todo', 'link', 'idea', or 'next' for instant bubble suggestions." class="w-full resize-y min-h-[180px] p-4 rounded-2xl text-sm leading-relaxed bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/35"></textarea>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span id="noteSpaceStats">0 words · 0 chars</span>
+                        <span id="noteSpaceStatus" class="text-emerald-600 dark:text-emerald-400 font-semibold">● Saved locally</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Stats & Controls Toolbar -->
         <section class="space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -262,12 +421,214 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 mt-10">
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 mt-10 pb-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <p>LinkVault — 100% browser-based URL library powered by <span class="font-semibold text-slate-700 dark:text-slate-300">localStorage</span>.</p>
             <p id="footerStats"></p>
         </div>
     </footer>
+
+    <!-- Floating Icon Island Stage (Popovers + Dock) -->
+    <div class="fixed left-1/2 bottom-5 -translate-x-1/2 z-40 flex flex-col items-center gap-3 w-[calc(100vw-24px)] max-w-3xl pointer-events-none" id="islandStage">
+
+        <!-- 1. TIMER POPOVER -->
+        <section id="island-panel-timer" aria-label="Countdown Timer" class="island-popover pointer-events-auto w-full max-w-sm rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xl shadow-slate-950/30 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-bold">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="13" r="8" />
+                        <path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6" />
+                    </svg>
+                    Countdown Timer
+                </div>
+                <button data-island-close class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Close">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="relative w-44 h-44 mx-auto grid place-items-center">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="lvTimerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="stroke-slate-200 dark:stroke-slate-800" fill="none" stroke-width="10" cx="100" cy="100" r="86" />
+                        <circle id="lvTimerRing" class="timer-ring-progress" fill="none" stroke="url(#lvTimerGrad)" stroke-width="10" stroke-linecap="round" cx="100" cy="100" r="86" />
+                    </svg>
+                    <div class="absolute text-center">
+                        <div id="lvTimerTime" class="text-3xl font-extrabold tabular-nums tracking-tight">05:00</div>
+                        <div id="lvTimerStatus" class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mt-1">Ready</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2">
+                    <button data-lv-preset="60" class="py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">1m</button>
+                    <button data-lv-preset="300" class="py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/50 transition">5m</button>
+                    <button data-lv-preset="900" class="py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">15m</button>
+                    <button data-lv-preset="1500" class="py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">25m</button>
+                </div>
+
+                <div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-end">
+                    <div>
+                        <label for="lvCustomMin" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Min</label>
+                        <input id="lvCustomMin" type="number" min="0" max="180" value="5" class="w-full px-3 py-1.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                    </div>
+                    <div>
+                        <label for="lvCustomSec" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Sec</label>
+                        <input id="lvCustomSec" type="number" min="0" max="59" value="0" class="w-full px-3 py-1.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                    </div>
+                    <button id="lvApplyCustomTime" class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">Set</button>
+                </div>
+
+                <div class="grid grid-cols-[1.4fr_1fr] gap-2">
+                    <button id="lvTimerStartPause" class="py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-500/25 transition">Start</button>
+                    <button id="lvTimerReset" class="py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DUAL-CHANNEL AUDIO RECORDER POPOVER -->
+        <section id="island-panel-audio" aria-label="Dual-Channel Audio Recorder" class="island-popover pointer-events-auto w-full max-w-xl rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xl shadow-slate-950/30 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-bold">
+                    <svg class="w-4 h-4 text-pink-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <rect x="9" y="3" width="6" height="11" rx="3" />
+                        <path stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                    </svg>
+                    Dual-Channel Audio Recorder
+                </div>
+                <button data-island-close class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Close">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 max-h-[60vh] overflow-y-auto space-y-3">
+                <div class="relative h-20 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <canvas id="lvWaveformCanvas" class="w-full h-full block"></canvas>
+                    <div class="absolute top-2 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold tabular-nums">
+                        <span id="lvRecDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        <span id="lvRecStatusText">Idle · 00:00</span>
+                    </div>
+                </div>
+
+                <div id="lvAudioNotice" class="hidden items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <span>Mic access unavailable. Add a synth tone to test multi-channel playback.</span>
+                    <button id="lvSimClipBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold">+ Test Tone</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="lvRecStartBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-sm transition">Record Mic</button>
+                    <button id="lvRecPauseBtn" disabled class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-40 transition">Pause</button>
+                    <button id="lvRecStopBtn" disabled class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 disabled:opacity-40 transition">Stop & Save</button>
+                    <button id="lvRecSimBtn" class="ml-auto px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">+ Synth Sample</button>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span id="lvChannelsCount">Saved Channels (0)</span>
+                    <div class="flex items-center gap-1.5">
+                        <button id="lvPlayAllBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] transition">▶ Play All</button>
+                        <button id="lvStopAllBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] transition">■ Stop All</button>
+                    </div>
+                </div>
+
+                <div id="lvChannelsList" class="space-y-2.5">
+                    <p class="text-xs text-slate-400 text-center py-4">No audio channels yet. Record from your mic or add a synth sample to layer clips together.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NOTES & TEXT DOCUMENTS POPOVER -->
+        <section id="island-panel-notes" aria-label="Notes & Text Documents" class="island-popover pointer-events-auto w-full max-w-3xl rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xl shadow-slate-950/30 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-bold">
+                    <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                        <path stroke-linecap="round" d="M14 3v5h5M9 13h6M9 17h4" />
+                    </svg>
+                    Notes & Text Documents
+                </div>
+                <button data-island-close class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Close">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 max-h-[62vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4 min-h-[300px]">
+                    <aside class="flex flex-col gap-2.5 sm:border-r sm:border-slate-200 sm:dark:border-slate-800 sm:pr-4 border-b sm:border-b-0 border-slate-200 dark:border-slate-800 pb-3 sm:pb-0">
+                        <div class="flex gap-1.5">
+                            <input id="lvNoteSearch" type="text" placeholder="Search notes..." class="w-full px-2.5 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+                            <button id="lvNewNoteBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition" title="New Note">+</button>
+                        </div>
+                        <div id="lvNotesList" class="flex flex-col gap-1 max-h-32 sm:max-h-60 overflow-y-auto"></div>
+                    </aside>
+
+                    <div class="flex flex-col gap-2.5">
+                        <input id="lvNoteTitle" type="text" placeholder="Untitled Note" class="w-full text-base font-bold bg-transparent border-b border-slate-200 dark:border-slate-800 pb-1.5 focus:outline-none focus:border-emerald-500" />
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-1">
+                                <button data-lv-fmt="bold" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">B</button>
+                                <button data-lv-fmt="italic" class="px-2 py-1 rounded-lg text-[11px] italic bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">I</button>
+                                <button data-lv-fmt="bullet" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">• List</button>
+                                <button data-lv-fmt="heading" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"># H2</button>
+                                <button data-lv-fmt="check" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">☐ Task</button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button id="lvDownloadNoteBtn" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">↓ .txt</button>
+                                <button id="lvDeleteNoteBtn" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 transition">Delete</button>
+                            </div>
+                        </div>
+
+                        <textarea id="lvNoteContent" placeholder="Write notes alongside your saved URLs..." class="flex-1 min-h-[170px] w-full resize-none p-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 leading-relaxed"></textarea>
+
+                        <div class="flex items-center justify-between text-[11px] text-slate-400">
+                            <span id="lvNoteStats">0 words · 0 characters</span>
+                            <span id="lvSaveStatus" class="text-emerald-500 font-semibold">● Saved locally</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLOATING ICON ISLAND DOCK -->
+        <nav aria-label="Icon Island Dock" class="island-dock-glossy pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 p-2 rounded-full border border-slate-200/90">
+            <button id="lv-dock-timer" data-island-toggle="timer" title="Timer" class="island-btn-glossy inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="13" r="8" />
+                    <path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6" />
+                </svg>
+                <span class="hidden sm:inline">Timer</span>
+                <span id="lvTimerBadge" class="hidden tabular-nums text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-700">05:00</span>
+            </button>
+
+            <div class="w-px h-6 bg-slate-300/80"></div>
+
+            <button id="lv-dock-audio" data-island-toggle="audio" title="Audio Recorder" class="island-btn-glossy inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" />
+                </svg>
+                <span class="hidden sm:inline">Audio</span>
+                <span id="lvAudioBadge" class="hidden island-rec-pulse text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-600">REC</span>
+            </button>
+
+            <div class="w-px h-6 bg-slate-300/80"></div>
+
+            <button id="lv-dock-notes" data-island-toggle="notes" title="Notes" class="island-btn-glossy inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                    <path stroke-linecap="round" d="M14 3v5h5M9 13h6M9 17h4" />
+                </svg>
+                <span class="hidden sm:inline">Notes</span>
+            </button>
+        </nav>
+    </div>
 
     <!-- Add / Edit URL Modal -->
     <div id="linkModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
@@ -1038,6 +1399,13 @@
                                     </svg>
                                     Copy
                                 </button>
+                                <button data-action="notes-space" data-id="${hero.id}" class="px-3.5 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 backdrop-blur-md border border-emerald-300/35 text-white text-sm font-semibold inline-flex items-center gap-1.5 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                                        <path stroke-linecap="round" d="M14 3v5h5M9 13h6M9 17h4" />
+                                    </svg>
+                                    Notes
+                                </button>
                                 <button data-action="edit" data-id="${hero.id}" class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white transition" title="Edit Link">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125" />
@@ -1302,6 +1670,7 @@
 
                 switch (action) {
                     case 'open': openLink(id); break;
+                    case 'notes-space': openHeroNoteSpace(id); break;
                     case 'copy': {
                         const item = links.find(l => l.id === id);
                         if (item) copyToClipboard(item.url);
@@ -1581,6 +1950,713 @@
             applyTheme();
             bindEvents();
             render();
+
+            /* ============================================================
+               ICON ISLAND (Timer, Dual-Channel Audio, Smart Notes)
+            ============================================================ */
+            const i$ = id => document.getElementById(id);
+            const fmtClock = (sec) => {
+                const s = Math.max(0, Math.floor(sec));
+                return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+            };
+
+            let activeIsland = null;
+            const islandPanels = {
+                timer: i$('island-panel-timer'),
+                audio: i$('island-panel-audio'),
+                notes: i$('island-panel-notes')
+            };
+            const islandBtns = {
+                timer: i$('lv-dock-timer'),
+                audio: i$('lv-dock-audio'),
+                notes: i$('lv-dock-notes')
+            };
+
+            const setActiveIsland = (name) => {
+                activeIsland = activeIsland === name ? null : name;
+                Object.keys(islandPanels).forEach(k => {
+                    const open = k === activeIsland;
+                    islandPanels[k].classList.toggle('open', open);
+                    islandBtns[k].classList.toggle('is-active', open);
+                });
+                if (activeIsland === 'audio') resizeLvWave();
+            };
+
+            document.querySelectorAll('[data-island-toggle]').forEach(btn => {
+                btn.addEventListener('click', () => setActiveIsland(btn.dataset.islandToggle));
+            });
+            document.querySelectorAll('[data-island-close]').forEach(btn => {
+                btn.addEventListener('click', () => setActiveIsland(null));
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && activeIsland) setActiveIsland(null);
+            });
+
+            // ---- 1. Timer ----
+            const LV_TIMER_KEY = 'linkvault_island_timer_v1';
+            const LV_RING_CIRC = 2 * Math.PI * 86;
+            const lvRing = i$('lvTimerRing');
+            lvRing.style.strokeDasharray = LV_RING_CIRC;
+            let lvDuration = Number(localStorage.getItem(LV_TIMER_KEY)) || 300;
+            let lvRemaining = lvDuration;
+            let lvTimerInt = null;
+            let lvTimerRun = false;
+
+            const playLvChime = () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        const t = ctx.currentTime + i * 0.14;
+                        gain.gain.setValueAtTime(0.001, t);
+                        gain.gain.exponentialRampToValueAtTime(0.2, t + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(t);
+                        osc.stop(t + 0.65);
+                    });
+                } catch {}
+            };
+
+            const renderLvTimer = () => {
+                const txt = fmtClock(lvRemaining);
+                i$('lvTimerTime').textContent = txt;
+                lvRing.style.strokeDashoffset = LV_RING_CIRC * (1 - (lvDuration > 0 ? lvRemaining / lvDuration : 0));
+                const badge = i$('lvTimerBadge');
+                if (lvTimerRun || (lvRemaining < lvDuration && lvRemaining > 0)) {
+                    badge.classList.remove('hidden');
+                    badge.textContent = txt;
+                } else {
+                    badge.classList.add('hidden');
+                }
+                i$('lvTimerStartPause').textContent = lvTimerRun ? 'Pause' : (lvRemaining === 0 ? 'Restart' : 'Start');
+                i$('lvTimerStatus').textContent = lvTimerRun ? 'Running' : (lvRemaining === 0 ? 'Finished!' : (lvRemaining < lvDuration ? 'Paused' : 'Ready'));
+            };
+
+            const setLvDuration = (sec) => {
+                clearInterval(lvTimerInt);
+                lvTimerInt = null;
+                lvTimerRun = false;
+                lvDuration = Math.max(1, Math.floor(sec));
+                lvRemaining = lvDuration;
+                localStorage.setItem(LV_TIMER_KEY, String(lvDuration));
+                i$('lvCustomMin').value = Math.floor(lvDuration / 60);
+                i$('lvCustomSec').value = lvDuration % 60;
+                document.querySelectorAll('[data-lv-preset]').forEach(b => {
+                    const active = Number(b.dataset.lvPreset) === lvDuration;
+                    b.className = active
+                        ? 'py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/50 transition'
+                        : 'py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+                });
+                renderLvTimer();
+            };
+
+            document.querySelectorAll('[data-lv-preset]').forEach(b => {
+                b.addEventListener('click', () => setLvDuration(Number(b.dataset.lvPreset)));
+            });
+            i$('lvApplyCustomTime').addEventListener('click', () => {
+                const total = (Number(i$('lvCustomMin').value) || 0) * 60 + (Number(i$('lvCustomSec').value) || 0);
+                if (total <= 0) return showToast('Enter a duration > 0s', 'error');
+                setLvDuration(total);
+            });
+            i$('lvTimerStartPause').addEventListener('click', () => {
+                if (lvTimerRun) {
+                    clearInterval(lvTimerInt);
+                    lvTimerRun = false;
+                    return renderLvTimer();
+                }
+                if (lvRemaining <= 0) lvRemaining = lvDuration;
+                lvTimerRun = true;
+                renderLvTimer();
+                lvTimerInt = setInterval(() => {
+                    lvRemaining = Math.max(0, lvRemaining - 1);
+                    if (lvRemaining === 0) {
+                        clearInterval(lvTimerInt);
+                        lvTimerRun = false;
+                        playLvChime();
+                        showToast('Timer finished!', 'success');
+                    }
+                    renderLvTimer();
+                }, 1000);
+            });
+            i$('lvTimerReset').addEventListener('click', () => {
+                clearInterval(lvTimerInt);
+                lvTimerRun = false;
+                lvRemaining = lvDuration;
+                renderLvTimer();
+            });
+            setLvDuration(lvDuration);
+
+            // ---- 2. Dual-Channel Audio Recorder ----
+            const lvCanvas = i$('lvWaveformCanvas');
+            const lvCtx = lvCanvas.getContext('2d');
+            let lvAudioCtx = null, lvAnalyser = null, lvStream = null, lvRecorder = null;
+            let lvChunks = [], lvRecInt = null, lvRecSec = 0, lvRecState = 'idle', lvRaf = null;
+            let lvChannels = [];
+
+            const resizeLvWave = () => {
+                const r = lvCanvas.getBoundingClientRect();
+                if (!r.width) return;
+                const dpr = window.devicePixelRatio || 1;
+                lvCanvas.width = r.width * dpr;
+                lvCanvas.height = r.height * dpr;
+                lvCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            window.addEventListener('resize', resizeLvWave);
+
+            const drawLvIdle = () => {
+                const w = lvCanvas.clientWidth || 360, h = lvCanvas.clientHeight || 80;
+                lvCtx.clearRect(0, 0, w, h);
+                const bars = 38, gap = w / bars;
+                for (let i = 0; i < bars; i++) {
+                    const bh = 6 + Math.sin(i * 0.45 + Date.now() * 0.002) * 4;
+                    lvCtx.fillStyle = 'rgba(148,163,184,0.35)';
+                    lvCtx.beginPath();
+                    lvCtx.roundRect(i * gap + 2, (h - bh) / 2, Math.max(2, gap - 4), bh, 3);
+                    lvCtx.fill();
+                }
+                if (lvRecState === 'idle') lvRaf = requestAnimationFrame(drawLvIdle);
+            };
+            const drawLvLive = () => {
+                if (!lvAnalyser || lvRecState !== 'recording') return;
+                const w = lvCanvas.clientWidth || 360, h = lvCanvas.clientHeight || 80;
+                const data = new Uint8Array(lvAnalyser.frequencyBinCount);
+                lvAnalyser.getByteFrequencyData(data);
+                lvCtx.clearRect(0, 0, w, h);
+                const bars = 36, step = Math.max(1, Math.floor(data.length / bars)), gap = w / bars;
+                for (let i = 0; i < bars; i++) {
+                    const bh = Math.max(6, (data[i * step] / 255) * (h - 14));
+                    const g = lvCtx.createLinearGradient(0, 0, 0, h);
+                    g.addColorStop(0, '#ec4899');
+                    g.addColorStop(1, '#6366f1');
+                    lvCtx.fillStyle = g;
+                    lvCtx.beginPath();
+                    lvCtx.roundRect(i * gap + 2, (h - bh) / 2, Math.max(2, gap - 4), bh, 3);
+                    lvCtx.fill();
+                }
+                lvRaf = requestAnimationFrame(drawLvLive);
+            };
+            drawLvIdle();
+
+            const updateLvRecUI = () => {
+                const isRec = lvRecState === 'recording', isPaused = lvRecState === 'paused';
+                i$('lvRecDot').className = `w-2 h-2 rounded-full ${isRec ? 'bg-rose-500 island-rec-pulse' : 'bg-slate-400'}`;
+                i$('lvRecStatusText').textContent = `${isRec ? 'Recording' : (isPaused ? 'Paused' : 'Idle')} · ${fmtClock(lvRecSec)}`;
+                i$('lvRecStartBtn').disabled = lvRecState !== 'idle';
+                i$('lvRecPauseBtn').disabled = lvRecState === 'idle';
+                i$('lvRecPauseBtn').textContent = isPaused ? 'Resume' : 'Pause';
+                i$('lvRecStopBtn').disabled = lvRecState === 'idle';
+                i$('lvAudioBadge').classList.toggle('hidden', !isRec);
+            };
+
+            const createLvWavUrl = (freq = 261.63, seconds = 2.8) => {
+                const sampleRate = 22050;
+                const length = Math.floor(sampleRate * seconds);
+                const dataSize = length * 2;
+                const buffer = new ArrayBuffer(44 + dataSize);
+                const view = new DataView(buffer);
+                const writeStr = (off, str) => [...str].forEach((c, idx) => view.setUint8(off + idx, c.charCodeAt(0)));
+                writeStr(0, 'RIFF');
+                view.setUint32(4, 36 + dataSize, true);
+                writeStr(8, 'WAVE');
+                writeStr(12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeStr(36, 'data');
+                view.setUint32(40, dataSize, true);
+                for (let idx = 0; idx < length; idx++) {
+                    const t = idx / sampleRate;
+                    const env = Math.sin(Math.PI * (t / seconds));
+                    const sample = (Math.sin(2 * Math.PI * freq * t) * 0.5 + Math.sin(2 * Math.PI * freq * 1.5 * t) * 0.25) * env;
+                    view.setInt16(44 + idx * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+                }
+                return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+            };
+
+            const addLvChannel = (name, url, durationFallback = 0) => {
+                const audio = new Audio(url);
+                audio.preload = 'metadata';
+                const ch = { id: 'lvch-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), name, url, audio, duration: durationFallback, loop: false, muted: false, volume: 0.9 };
+                audio.volume = ch.volume;
+                audio.addEventListener('loadedmetadata', () => {
+                    if (isFinite(audio.duration) && audio.duration > 0) ch.duration = audio.duration;
+                    renderLvChannels();
+                });
+                audio.addEventListener('timeupdate', () => {
+                    const bar = i$(`lvbar-${ch.id}`), tm = i$(`lvtm-${ch.id}`);
+                    if (!bar || !tm) return;
+                    const dur = ch.duration || audio.duration || 1;
+                    bar.style.width = `${Math.min(100, (audio.currentTime / dur) * 100)}%`;
+                    tm.textContent = `${fmtClock(audio.currentTime)} / ${fmtClock(dur)}`;
+                });
+                audio.addEventListener('ended', () => { if (!ch.loop) renderLvChannels(); });
+                lvChannels.unshift(ch);
+                renderLvChannels();
+            };
+
+            const renderLvChannels = () => {
+                i$('lvChannelsCount').textContent = `Saved Channels (${lvChannels.length})`;
+                const list = i$('lvChannelsList');
+                if (!lvChannels.length) {
+                    list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No audio channels yet. Record from your mic or add a synth sample to layer clips together.</p>`;
+                    return;
+                }
+                list.innerHTML = lvChannels.map((ch, idx) => {
+                    const playing = !ch.audio.paused && !ch.audio.ended;
+                    return `
+                        <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-bold truncate">
+                                    <span class="px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-500 text-[10px]">CH ${lvChannels.length - idx}</span>
+                                    <span class="truncate">${escapeHtml(ch.name)}</span>
+                                </div>
+                                <button data-lv-del="${ch.id}" class="text-[11px] font-semibold text-rose-500 hover:underline">Delete</button>
+                            </div>
+                            <div class="flex items-center gap-2 text-[10px] tabular-nums text-slate-400">
+                                <div data-lv-seek="${ch.id}" class="flex-1 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 overflow-hidden cursor-pointer">
+                                    <div id="lvbar-${ch.id}" class="h-full bg-gradient-to-r from-pink-500 to-indigo-500 rounded-full" style="width:${ch.duration ? Math.min(100, (ch.audio.currentTime / ch.duration) * 100) : 0}%"></div>
+                                </div>
+                                <span id="lvtm-${ch.id}">${fmtClock(ch.audio.currentTime)} / ${fmtClock(ch.duration || 0)}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <button data-lv-play="${ch.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${playing ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${playing ? '❚❚ Pause' : '▶ Play'}</button>
+                                    <button data-lv-loop="${ch.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${ch.loop ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">⟳ Loop</button>
+                                    <button data-lv-mute="${ch.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${ch.muted ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${ch.muted ? 'Muted' : 'Mute'}</button>
+                                </div>
+                                <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                                    Vol <input type="range" min="0" max="1" step="0.05" value="${ch.volume}" data-lv-vol="${ch.id}" class="w-20 accent-indigo-500" />
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            };
+
+            i$('lvChannelsList').addEventListener('click', e => {
+                const p = e.target.closest('[data-lv-play]');
+                if (p) {
+                    const ch = lvChannels.find(c => c.id === p.dataset.lvPlay);
+                    if (ch) { ch.audio.paused ? ch.audio.play().catch(() => {}) : ch.audio.pause(); renderLvChannels(); }
+                    return;
+                }
+                const l = e.target.closest('[data-lv-loop]');
+                if (l) {
+                    const ch = lvChannels.find(c => c.id === l.dataset.lvLoop);
+                    if (ch) { ch.loop = !ch.loop; ch.audio.loop = ch.loop; renderLvChannels(); }
+                    return;
+                }
+                const m = e.target.closest('[data-lv-mute]');
+                if (m) {
+                    const ch = lvChannels.find(c => c.id === m.dataset.lvMute);
+                    if (ch) { ch.muted = !ch.muted; ch.audio.muted = ch.muted; renderLvChannels(); }
+                    return;
+                }
+                const d = e.target.closest('[data-lv-del]');
+                if (d) {
+                    const ch = lvChannels.find(c => c.id === d.dataset.lvDel);
+                    if (ch) { ch.audio.pause(); URL.revokeObjectURL(ch.url); }
+                    lvChannels = lvChannels.filter(c => c.id !== d.dataset.lvDel);
+                    renderLvChannels();
+                    return;
+                }
+                const sk = e.target.closest('[data-lv-seek]');
+                if (sk) {
+                    const ch = lvChannels.find(c => c.id === sk.dataset.lvSeek);
+                    if (ch && ch.duration) {
+                        const r = sk.getBoundingClientRect();
+                        ch.audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * ch.duration;
+                    }
+                }
+            });
+            i$('lvChannelsList').addEventListener('input', e => {
+                const v = e.target.closest('[data-lv-vol]');
+                if (!v) return;
+                const ch = lvChannels.find(c => c.id === v.dataset.lvVol);
+                if (ch) { ch.volume = Number(v.value); ch.audio.volume = ch.volume; }
+            });
+
+            const addLvSynth = () => {
+                const palette = [220, 261.63, 293.66, 329.63, 392.0, 440.0];
+                const freq = palette[Math.floor(Math.random() * palette.length)];
+                addLvChannel(`Synth Layer (${Math.round(freq)}Hz)`, createLvWavUrl(freq, 2.8), 2.8);
+                showToast('Added independent audio channel', 'success');
+            };
+            i$('lvRecSimBtn').addEventListener('click', addLvSynth);
+            i$('lvSimClipBtn').addEventListener('click', addLvSynth);
+
+            i$('lvRecStartBtn').addEventListener('click', async () => {
+                i$('lvAudioNotice').classList.add('hidden');
+                i$('lvAudioNotice').classList.remove('flex');
+                try {
+                    lvStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    lvAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const src = lvAudioCtx.createMediaStreamSource(lvStream);
+                    lvAnalyser = lvAudioCtx.createAnalyser();
+                    lvAnalyser.fftSize = 128;
+                    src.connect(lvAnalyser);
+                    lvChunks = [];
+                    lvRecorder = new MediaRecorder(lvStream);
+                    lvRecorder.ondataavailable = ev => { if (ev.data.size > 0) lvChunks.push(ev.data); };
+                    lvRecorder.onstop = () => {
+                        const blob = new Blob(lvChunks, { type: lvRecorder.mimeType || 'audio/webm' });
+                        addLvChannel(`Voice Recording ${lvChannels.length + 1}`, URL.createObjectURL(blob), lvRecSec);
+                        showToast('Recording saved to new channel', 'success');
+                    };
+                    lvRecorder.start();
+                    lvRecSec = 0;
+                    lvRecState = 'recording';
+                    cancelAnimationFrame(lvRaf);
+                    drawLvLive();
+                    lvRecInt = setInterval(() => { if (lvRecState === 'recording') { lvRecSec++; updateLvRecUI(); } }, 1000);
+                    updateLvRecUI();
+                } catch {
+                    i$('lvAudioNotice').classList.remove('hidden');
+                    i$('lvAudioNotice').classList.add('flex');
+                    showToast('Mic access unavailable — try + Synth Sample', 'warning');
+                }
+            });
+            i$('lvRecPauseBtn').addEventListener('click', () => {
+                if (!lvRecorder) return;
+                if (lvRecState === 'recording') { lvRecorder.pause(); lvRecState = 'paused'; }
+                else if (lvRecState === 'paused') { lvRecorder.resume(); lvRecState = 'recording'; drawLvLive(); }
+                updateLvRecUI();
+            });
+            i$('lvRecStopBtn').addEventListener('click', () => {
+                clearInterval(lvRecInt);
+                if (lvRecorder && lvRecorder.state !== 'inactive') lvRecorder.stop();
+                if (lvStream) lvStream.getTracks().forEach(t => t.stop());
+                if (lvAudioCtx) lvAudioCtx.close().catch(() => {});
+                lvRecState = 'idle';
+                updateLvRecUI();
+                cancelAnimationFrame(lvRaf);
+                drawLvIdle();
+            });
+            i$('lvPlayAllBtn').addEventListener('click', () => {
+                if (!lvChannels.length) return showToast('Add a recording or synth sample first', 'info');
+                lvChannels.forEach(c => c.audio.play().catch(() => {}));
+                renderLvChannels();
+                showToast('Playing all channels simultaneously', 'success');
+            });
+            i$('lvStopAllBtn').addEventListener('click', () => {
+                lvChannels.forEach(c => { c.audio.pause(); c.audio.currentTime = 0; });
+                renderLvChannels();
+            });
+
+            // ---- 3. Notes & Text Documents ----
+            const LV_NOTES_KEY = 'linkvault_island_notes_v1';
+            let lvNotes = [], lvActiveNoteId = null, lvNoteTimer = null;
+
+            const loadLvNotes = () => {
+                try { lvNotes = JSON.parse(localStorage.getItem(LV_NOTES_KEY) || '[]'); } catch { lvNotes = []; }
+                if (!lvNotes.length) {
+                    lvNotes = [{ id: 'lv-note-1', title: 'LinkVault Scratchpad', content: 'Jot down reading notes, research links, or meeting tasks here.\n\n• Auto-saved to localStorage\n• Export any note as a .txt file', updatedAt: Date.now() }];
+                    localStorage.setItem(LV_NOTES_KEY, JSON.stringify(lvNotes));
+                }
+                lvActiveNoteId = lvNotes[0].id;
+            };
+            const saveLvNotes = () => { try { localStorage.setItem(LV_NOTES_KEY, JSON.stringify(lvNotes)); } catch {} };
+            const getLvNote = () => lvNotes.find(n => n.id === lvActiveNoteId) || null;
+            const updateLvNoteStats = () => {
+                const txt = i$('lvNoteContent').value;
+                const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+                i$('lvNoteStats').textContent = `${words} word${words === 1 ? '' : 's'} · ${txt.length} character${txt.length === 1 ? '' : 's'}`;
+            };
+            const renderLvNotesList = () => {
+                const q = i$('lvNoteSearch').value.trim().toLowerCase();
+                const items = lvNotes.filter(n => !q || `${n.title} ${n.content}`.toLowerCase().includes(q));
+                i$('lvNotesList').innerHTML = items.length
+                    ? items.map(n => `
+                        <button data-lv-note="${n.id}" class="w-full text-left px-2.5 py-2 rounded-xl border transition ${n.id === lvActiveNoteId ? 'bg-emerald-500/15 border-emerald-500/40' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                            <div class="text-xs font-semibold truncate">${escapeHtml(n.title || 'Untitled Note')}</div>
+                            <div class="text-[10px] text-slate-400">${new Date(n.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</div>
+                        </button>`).join('')
+                    : `<p class="text-[11px] text-slate-400 p-2">No matching notes.</p>`;
+            };
+            const loadLvEditor = () => {
+                const n = getLvNote();
+                i$('lvNoteTitle').value = n ? n.title : '';
+                i$('lvNoteContent').value = n ? n.content : '';
+                i$('lvNoteTitle').disabled = !n;
+                i$('lvNoteContent').disabled = !n;
+                updateLvNoteStats();
+            };
+            const scheduleLvSave = () => {
+                const n = getLvNote();
+                if (!n) return;
+                i$('lvSaveStatus').textContent = '● Saving...';
+                clearTimeout(lvNoteTimer);
+                lvNoteTimer = setTimeout(() => {
+                    n.title = i$('lvNoteTitle').value;
+                    n.content = i$('lvNoteContent').value;
+                    n.updatedAt = Date.now();
+                    saveLvNotes();
+                    renderLvNotesList();
+                    i$('lvSaveStatus').textContent = '● Saved locally';
+                }, 250);
+            };
+
+            i$('lvNotesList').addEventListener('click', e => {
+                const btn = e.target.closest('[data-lv-note]');
+                if (!btn) return;
+                lvActiveNoteId = btn.dataset.lvNote;
+                renderLvNotesList();
+                loadLvEditor();
+            });
+            i$('lvNoteSearch').addEventListener('input', renderLvNotesList);
+            i$('lvNoteTitle').addEventListener('input', scheduleLvSave);
+            i$('lvNoteContent').addEventListener('input', () => { updateLvNoteStats(); scheduleLvSave(); });
+            i$('lvNewNoteBtn').addEventListener('click', () => {
+                const n = { id: 'lv-note-' + Date.now(), title: 'Untitled Note', content: '', updatedAt: Date.now() };
+                lvNotes.unshift(n);
+                lvActiveNoteId = n.id;
+                saveLvNotes();
+                renderLvNotesList();
+                loadLvEditor();
+                i$('lvNoteTitle').focus();
+                i$('lvNoteTitle').select();
+            });
+            i$('lvDeleteNoteBtn').addEventListener('click', () => {
+                if (!lvActiveNoteId) return;
+                lvNotes = lvNotes.filter(n => n.id !== lvActiveNoteId);
+                lvActiveNoteId = lvNotes[0]?.id || null;
+                saveLvNotes();
+                renderLvNotesList();
+                loadLvEditor();
+                showToast('Note deleted', 'info');
+            });
+            i$('lvDownloadNoteBtn').addEventListener('click', () => {
+                const n = getLvNote();
+                if (!n) return;
+                const safe = (n.title || 'note').replace(/[^a-z0-9-_]+/gi, '_').toLowerCase();
+                const url = URL.createObjectURL(new Blob([`${n.title}\n\n${n.content}`], { type: 'text/plain;charset=utf-8' }));
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safe}.txt`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(`Downloaded ${safe}.txt`, 'success');
+            });
+            document.querySelectorAll('[data-lv-fmt]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const ta = i$('lvNoteContent');
+                    const s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e);
+                    let rep = sel;
+                    switch (btn.dataset.lvFmt) {
+                        case 'bold': rep = `**${sel || 'bold text'}**`; break;
+                        case 'italic': rep = `*${sel || 'italic text'}*`; break;
+                        case 'bullet': rep = `\n• ${sel || 'List item'}`; break;
+                        case 'heading': rep = `\n## ${sel || 'Heading'}`; break;
+                        case 'check': rep = `\n☐ ${sel || 'Task item'}`; break;
+                    }
+                    ta.setRangeText(rep, s, e, 'end');
+                    ta.focus();
+                    updateLvNoteStats();
+                    scheduleLvSave();
+                });
+            });
+
+            loadLvNotes();
+            renderLvNotesList();
+            loadLvEditor();
+
+            // ---- Expandable Hero Note Space + Minimalist Thought-Bubble Autocomplete ----
+            const noteSpaceSection = i$('heroNoteSpaceSection');
+            const noteSpaceTitle = i$('noteSpaceTitle');
+            const noteSpaceContent = i$('noteSpaceContent');
+            const noteSpaceSearch = i$('noteSpaceSearch');
+            const noteSpaceList = i$('noteSpaceList');
+            const noteSpaceStats = i$('noteSpaceStats');
+            const noteSpaceStatus = i$('noteSpaceStatus');
+            const thoughtBubble = i$('noteThoughtBubble');
+            const thoughtText = i$('noteThoughtText');
+            const thoughtAccept = i$('noteThoughtAccept');
+
+            const NOTE_SUGGESTIONS = [
+                { prefix: 'sum', completion: 'mary: key takeaways and why this link matters.' },
+                { prefix: 'todo', completion: ': review docs, test example, and bookmark follow-up.' },
+                { prefix: 'link', completion: 's to compare before deciding.' },
+                { prefix: 'idea', completion: ': prototype a small workflow using this pattern.' },
+                { prefix: 'next', completion: ' step: share findings with the team.' },
+                { prefix: 'ref', completion: 'erence notes — check edge cases and performance.' }
+            ];
+            let currentSuggestion = null;
+
+            const syncNoteSpaceFromShared = () => {
+                const n = getLvNote();
+                noteSpaceTitle.value = n ? n.title : '';
+                noteSpaceContent.value = n ? n.content : '';
+                const words = noteSpaceContent.value.trim() ? noteSpaceContent.value.trim().split(/\s+/).length : 0;
+                noteSpaceStats.textContent = `${words} word${words === 1 ? '' : 's'} · ${noteSpaceContent.value.length} chars`;
+                const q = noteSpaceSearch.value.trim().toLowerCase();
+                const items = lvNotes.filter(item => !q || `${item.title} ${item.content}`.toLowerCase().includes(q));
+                noteSpaceList.innerHTML = items.map(item => `
+                    <button data-ns-note="${item.id}" class="w-full text-left px-2.5 py-2 rounded-xl border text-xs transition ${item.id === lvActiveNoteId ? 'bg-emerald-500/15 border-emerald-500/40 font-semibold' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                        <div class="truncate">${escapeHtml(item.title || 'Untitled Note')}</div>
+                    </button>
+                `).join('');
+            };
+
+            const updateThoughtBubble = () => {
+                const val = noteSpaceContent.value;
+                const caret = noteSpaceContent.selectionStart ?? val.length;
+                const before = val.slice(0, caret);
+                const match = before.match(/(?:^|\s)([a-zA-Z]{2,})$/);
+                if (!match) {
+                    currentSuggestion = null;
+                    thoughtBubble.classList.add('hidden');
+                    thoughtBubble.classList.remove('inline-flex');
+                    return;
+                }
+                const token = match[1].toLowerCase();
+                const found = NOTE_SUGGESTIONS.find(s => s.prefix.startsWith(token) || token.startsWith(s.prefix));
+                if (!found) {
+                    currentSuggestion = null;
+                    thoughtBubble.classList.add('hidden');
+                    thoughtBubble.classList.remove('inline-flex');
+                    return;
+                }
+                const start = caret - match[1].length;
+                const fullPhrase = `${found.prefix}${found.completion}`;
+                currentSuggestion = { start, end: caret, replacement: fullPhrase };
+                thoughtText.textContent = fullPhrase;
+                thoughtBubble.classList.remove('hidden');
+                thoughtBubble.classList.add('inline-flex');
+            };
+
+            const acceptThoughtSuggestion = () => {
+                if (!currentSuggestion) return;
+                const { start, end, replacement } = currentSuggestion;
+                noteSpaceContent.setRangeText(replacement, start, end, 'end');
+                const highlightStart = start;
+                const highlightEnd = start + replacement.length;
+                currentSuggestion = null;
+                thoughtBubble.classList.add('hidden');
+                thoughtBubble.classList.remove('inline-flex');
+                noteSpaceContent.focus();
+                noteSpaceContent.setSelectionRange(highlightStart, highlightEnd);
+                noteSpaceContent.classList.add('note-quote-highlight');
+                setTimeout(() => noteSpaceContent.classList.remove('note-quote-highlight'), 1100);
+                i$('lvNoteContent').value = noteSpaceContent.value;
+                updateLvNoteStats();
+                scheduleLvSave();
+                noteSpaceStatus.textContent = '● Inserted & saved';
+            };
+
+            function openHeroNoteSpace(linkId) {
+                const link = links.find(l => l.id === linkId);
+                if (link) {
+                    const existing = lvNotes.find(n => n.title === `Notes: ${link.title}`);
+                    if (existing) {
+                        lvActiveNoteId = existing.id;
+                    } else {
+                        const created = {
+                            id: 'lv-note-' + Date.now(),
+                            title: `Notes: ${link.title}`,
+                            content: `Source: ${link.url}\n\n`,
+                            updatedAt: Date.now()
+                        };
+                        lvNotes.unshift(created);
+                        lvActiveNoteId = created.id;
+                        saveLvNotes();
+                    }
+                    renderLvNotesList();
+                    loadLvEditor();
+                }
+                noteSpaceSection.classList.remove('hidden');
+                syncNoteSpaceFromShared();
+                noteSpaceSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                setTimeout(() => noteSpaceContent.focus(), 180);
+            }
+
+            i$('noteSpaceCloseBtn').addEventListener('click', () => {
+                noteSpaceSection.classList.add('hidden');
+            });
+            i$('noteSpaceNewBtn').addEventListener('click', () => {
+                i$('lvNewNoteBtn').click();
+                syncNoteSpaceFromShared();
+            });
+            i$('noteSpaceDownloadBtn').addEventListener('click', () => i$('lvDownloadNoteBtn').click());
+            noteSpaceSearch.addEventListener('input', syncNoteSpaceFromShared);
+            noteSpaceList.addEventListener('click', e => {
+                const btn = e.target.closest('[data-ns-note]');
+                if (!btn) return;
+                lvActiveNoteId = btn.dataset.nsNote;
+                renderLvNotesList();
+                loadLvEditor();
+                syncNoteSpaceFromShared();
+            });
+            noteSpaceTitle.addEventListener('input', () => {
+                i$('lvNoteTitle').value = noteSpaceTitle.value;
+                scheduleLvSave();
+                noteSpaceStatus.textContent = '● Saving...';
+                setTimeout(() => { noteSpaceStatus.textContent = '● Saved locally'; }, 300);
+            });
+            noteSpaceContent.addEventListener('input', () => {
+                i$('lvNoteContent').value = noteSpaceContent.value;
+                updateLvNoteStats();
+                scheduleLvSave();
+                updateThoughtBubble();
+                const words = noteSpaceContent.value.trim() ? noteSpaceContent.value.trim().split(/\s+/).length : 0;
+                noteSpaceStats.textContent = `${words} word${words === 1 ? '' : 's'} · ${noteSpaceContent.value.length} chars`;
+            });
+            noteSpaceContent.addEventListener('keydown', e => {
+                if (e.key === 'Tab' && currentSuggestion) {
+                    e.preventDefault();
+                    acceptThoughtSuggestion();
+                }
+            });
+            thoughtAccept.addEventListener('click', acceptThoughtSuggestion);
+
+            // ---- Scroll-following dock polish + Mobile Quick Add & Back-to-Top ----
+            const islandStage = i$('islandStage');
+            const dockQuickAdd = i$('lv-dock-quick-add');
+            const dockTop = i$('lv-dock-top');
+            let scrollTimer = null;
+
+            const syncIslandScroll = () => {
+                const y = window.scrollY || window.pageYOffset || 0;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const beyondViewport = docHeight > 120 && y > 180;
+                if (dockTop) {
+                    dockTop.classList.toggle('hidden', !beyondViewport);
+                    dockTop.classList.toggle('inline-flex', beyondViewport);
+                }
+                if (islandStage) {
+                    islandStage.classList.add('is-scrolling');
+                }
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(() => {
+                    if (islandStage) {
+                        islandStage.classList.remove('is-scrolling');
+                    }
+                }, 140);
+            };
+
+            window.addEventListener('scroll', syncIslandScroll, { passive: true });
+            window.addEventListener('resize', syncIslandScroll, { passive: true });
+            syncIslandScroll();
+
+            if (dockQuickAdd) {
+                dockQuickAdd.addEventListener('click', () => {
+                    setActiveIsland(null);
+                    openAddModal();
+                });
+            }
+            if (dockTop) {
+                dockTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
         })();
     </script>
 </body>
