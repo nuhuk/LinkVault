@@ -23,6 +23,42 @@
             box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35), 0 0 18px rgba(16, 185, 129, 0.25);
             transition: box-shadow 0.45s ease;
         }
+        /* Floating thought-bubble cloud + puffs */
+        .thought-bubble-cloud {
+            position: absolute;
+            z-index: 25;
+            min-width: 17rem;
+            max-width: min(26rem, calc(100% - 1rem));
+            border-radius: 1.25rem;
+            padding: 0.6rem 0.75rem;
+            box-shadow: 0 14px 30px -10px rgba(16, 185, 129, 0.35), 0 6px 14px -6px rgba(2, 6, 23, 0.35);
+            animation: thoughtPop 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .thought-bubble-cloud::after,
+        .thought-bubble-cloud::before {
+            content: '';
+            position: absolute;
+            border-radius: 9999px;
+            background: inherit;
+            border: inherit;
+            pointer-events: none;
+        }
+        .thought-bubble-cloud::after {
+            width: 0.65rem;
+            height: 0.65rem;
+            bottom: -0.45rem;
+            left: 1.35rem;
+        }
+        .thought-bubble-cloud::before {
+            width: 0.38rem;
+            height: 0.38rem;
+            bottom: -0.85rem;
+            left: 1.05rem;
+        }
+        @keyframes thoughtPop {
+            from { opacity: 0; transform: translateY(4px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
         /* Glossy floating dock styling */
         .island-dock-glossy {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
@@ -146,7 +182,6 @@
 
         <!-- Built-in In-App Player Stage / Drawer -->
         <section id="vaultPlayerSection" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-all">
-            <!-- Now Playing Header -->
             <div class="p-4 sm:px-6 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-900/90">
                 <div class="flex items-center gap-3 min-w-0">
                     <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white grid place-items-center shrink-0 shadow-sm">
@@ -179,7 +214,6 @@
                 </div>
             </div>
 
-            <!-- Subtle Embed Notice (Shown for General Web Links) -->
             <div id="playerEmbedNotice" class="hidden px-4 sm:px-6 py-2.5 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200/80 dark:border-amber-800/60 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
                 <span>Some websites block in-app embedding via <code class="font-mono">X-Frame-Options</code> / CSP. If the preview appears blank, open it directly.</span>
                 <a id="playerNoticeOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold transition shrink-0">
@@ -187,12 +221,8 @@
                 </a>
             </div>
 
-            <!-- Dynamic Smart Media Container -->
-            <div id="playerMediaWrapper" class="bg-slate-950 w-full flex items-center justify-center">
-                <!-- Populated dynamically with iframe, video, or audio -->
-            </div>
+            <div id="playerMediaWrapper" class="bg-slate-950 w-full flex items-center justify-center"></div>
 
-            <!-- Playback Controls Bar -->
             <div class="px-4 sm:px-6 py-3 bg-slate-50/70 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
                     <button id="playerPrevBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
@@ -215,12 +245,17 @@
             </div>
         </section>
 
-        <!-- Expandable Note Space with Thought-Bubble Autocomplete (Unquoted) -->
+        <!-- Expandable Note Space with Thought-Bubble Autocomplete -->
         <section id="heroNoteSpaceSection" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
                 <div>
                     <h2 class="text-base font-bold">Note Space</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Type keywords like <code class="font-mono">sum</code>, <code class="font-mono">todo</code>, <code class="font-mono">link</code>, <code class="font-mono">idea</code>, or <code class="font-mono">next</code> and press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px]">Tab</kbd>.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Type <code class="font-mono">sum</code>, <code class="font-mono">todo</code>, <code class="font-mono">link</code>, <code class="font-mono">idea</code>, <code class="font-mono">next</code>, or a saved vault name. Use
+                        <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px]">&uarr;&darr;</kbd>
+                        and
+                        <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px]">Tab</kbd>.
+                    </p>
                 </div>
                 <button id="closeNoteSpaceBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
                     Hide
@@ -228,11 +263,21 @@
             </div>
 
             <div class="relative">
-                <div id="thoughtBubble" class="hidden mb-2 inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 text-xs font-medium shadow-sm">
-                    <span class="opacity-70">Thought:</span>
-                    <button id="acceptThoughtBtn" type="button" class="underline decoration-emerald-500/70 underline-offset-2 font-semibold hover:text-emerald-700 dark:hover:text-white">
-                        <span id="thoughtSuggestionText"></span>
-                    </button>
+                <!-- Floating Thought-Bubble Autocomplete -->
+                <div
+                    id="thoughtBubble"
+                    role="listbox"
+                    aria-label="Thought bubble autocomplete suggestions"
+                    class="hidden thought-bubble-cloud bg-emerald-50 dark:bg-emerald-950/95 border border-emerald-300/90 dark:border-emerald-700/90 text-emerald-950 dark:text-emerald-100 backdrop-blur"
+                >
+                    <div class="flex items-center justify-between gap-2 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Thought Bubble
+                        </span>
+                        <span class="font-mono font-normal opacity-80">Tab / Click</span>
+                    </div>
+                    <div id="thoughtSuggestionList" class="space-y-1"></div>
                 </div>
 
                 <textarea id="heroNoteEditor" rows="5" placeholder="Jot down notes about this link..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
@@ -330,7 +375,6 @@
 
     <!-- Floating Icon Island Dock (Scroll-following) -->
     <div id="islandStage" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-1.5rem)] max-w-xl flex flex-col items-center gap-2.5 pointer-events-none transition-transform duration-150">
-        <!-- Popover Panels -->
         <div id="islandPopoverTimer" class="island-popover pointer-events-auto w-full max-w-xs rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
                 <span class="text-sm font-bold">Timer</span>
@@ -375,7 +419,6 @@
             <textarea id="dockNoteTextarea" rows="4" placeholder="Saved automatically to localStorage..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
-        <!-- Glossy Dock -->
         <nav aria-label="Icon Island Dock" class="island-dock-glossy pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 p-2 rounded-full border border-slate-200/90">
             <button id="dockBtnTimer" data-island-panel="timer" class="island-btn-glossy inline-flex items-center justify-center gap-2 text-xs font-bold">
                 <span>Timer</span>
@@ -498,7 +541,6 @@
                 return map[category] || 'from-slate-700 via-indigo-700 to-slate-900';
             };
 
-            // Escape HTML safely for dynamic strings
             const escapeHtml = (str) => String(str || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
@@ -506,14 +548,12 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
 
-            // Detect playback engine for a given URL
             const detectMediaSource = (rawUrl) => {
                 try {
                     const u = new URL(rawUrl);
                     const host = u.hostname.replace(/^www\./, '').toLowerCase();
                     const path = u.pathname;
 
-                    // YouTube: watch?v=, youtu.be/, shorts/, embed/
                     if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
                         const v = u.searchParams.get('v');
                         if (v) return { type: 'youtube', id: v, label: 'YouTube Embed' };
@@ -526,19 +566,13 @@
                         const id = path.replace(/^\//, '').split('/')[0];
                         if (id) return { type: 'youtube', id, label: 'YouTube Embed' };
                     }
-
-                    // Vimeo: vimeo.com/{ID}
                     if (host === 'vimeo.com' || host === 'player.vimeo.com') {
                         const m = path.match(/(\d+)/);
                         if (m) return { type: 'vimeo', id: m[1], label: 'Vimeo Embed' };
                     }
-
-                    // Direct Video extensions
                     if (/\.(mp4|webm|mov)(\?|#|$)/i.test(rawUrl)) {
                         return { type: 'video', url: rawUrl, label: 'Direct Video' };
                     }
-
-                    // Direct Audio extensions
                     if (/\.(mp3|wav|ogg|m4a|flac|aac)(\?|#|$)/i.test(rawUrl)) {
                         return { type: 'audio', url: rawUrl, label: 'Direct Audio' };
                     }
@@ -881,15 +915,189 @@
                 applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
             });
 
-            // Expandable Note Space + Unquoted Thought-Bubble Autocomplete
-            const SUGGESTIONS = {
-                sum: 'summary: key takeaways and core argument',
-                todo: 'follow up and verify primary sources',
-                link: 'related reference to compare alongside this page',
-                idea: 'potential angle or project to build from this',
-                next: 'next step: bookmark sections for deep reading'
+            // Reusable Thought-Bubble Autocomplete Engine
+            const THOUGHT_PRESETS = [
+                { key: 'sum', label: 'Summary', text: 'summary: key takeaways and core argument' },
+                { key: 'todo', label: 'Todo', text: 'follow up and verify primary sources' },
+                { key: 'link', label: 'Reference', text: 'related reference to compare alongside this page' },
+                { key: 'idea', label: 'Idea', text: 'potential angle or project to build from this' },
+                { key: 'next', label: 'Next Step', text: 'next step: bookmark sections for deep reading' }
+            ];
+
+            const createThoughtBubbleAutocomplete = ({ textarea, bubbleEl, listEl, getContextItems, onChange }) => {
+                let items = [];
+                let activeIndex = 0;
+                let tokenRange = null;
+
+                const measureCaretCoords = () => {
+                    const pos = textarea.selectionStart ?? textarea.value.length;
+                    const style = getComputedStyle(textarea);
+                    const mirror = document.createElement('div');
+                    const props = [
+                        'boxSizing', 'width', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+                        'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
+                        'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'wordSpacing', 'textIndent'
+                    ];
+                    mirror.style.position = 'absolute';
+                    mirror.style.visibility = 'hidden';
+                    mirror.style.pointerEvents = 'none';
+                    mirror.style.whiteSpace = 'pre-wrap';
+                    mirror.style.overflowWrap = 'break-word';
+                    props.forEach((p) => { mirror.style[p] = style[p]; });
+                    mirror.style.width = `${textarea.clientWidth}px`;
+                    mirror.textContent = textarea.value.slice(0, pos);
+
+                    const marker = document.createElement('span');
+                    marker.textContent = textarea.value.slice(pos, pos + 1) || ' ';
+                    mirror.appendChild(marker);
+                    document.body.appendChild(mirror);
+
+                    const top = marker.offsetTop - textarea.scrollTop;
+                    const left = marker.offsetLeft - textarea.scrollLeft;
+                    document.body.removeChild(mirror);
+
+                    return { top, left };
+                };
+
+                const hide = () => {
+                    items = [];
+                    activeIndex = 0;
+                    tokenRange = null;
+                    bubbleEl.classList.add('hidden');
+                    listEl.innerHTML = '';
+                };
+
+                const buildSuggestions = (token) => {
+                    const q = token.toLowerCase();
+                    const matches = [];
+
+                    THOUGHT_PRESETS.forEach((preset) => {
+                        if (preset.key.startsWith(q) || q.startsWith(preset.key) || preset.text.includes(q)) {
+                            matches.push({ tag: preset.label, text: preset.text });
+                        }
+                    });
+
+                    const saved = (typeof getContextItems === 'function' ? getContextItems() : []) || [];
+                    saved.forEach((link) => {
+                        const title = link.title || getDomain(link.url);
+                        const hay = `${title} ${link.url} ${(link.tags || []).join(' ')}`.toLowerCase();
+                        if (q === 'link' || hay.includes(q)) {
+                            matches.push({
+                                tag: link.category || 'Vault',
+                                text: `${title} (${link.url})`
+                            });
+                        }
+                    });
+
+                    return matches.slice(0, 4);
+                };
+
+                const renderBubble = () => {
+                    if (!items.length || !tokenRange) {
+                        hide();
+                        return;
+                    }
+                    const coords = measureCaretCoords();
+                    const bubbleHeight = bubbleEl.offsetHeight || 96;
+                    const top = Math.max(4, coords.top - bubbleHeight - 14);
+                    const left = Math.max(8, Math.min(coords.left, Math.max(8, textarea.clientWidth - 280)));
+
+                    bubbleEl.style.top = `${top}px`;
+                    bubbleEl.style.left = `${left}px`;
+                    bubbleEl.classList.remove('hidden');
+
+                    listEl.innerHTML = items.map((item, idx) => `
+                        <button
+                            type="button"
+                            role="option"
+                            aria-selected="${idx === activeIndex}"
+                            data-thought-idx="${idx}"
+                            class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-2 transition ${
+                                idx === activeIndex
+                                    ? 'bg-emerald-600 text-white font-semibold'
+                                    : 'hover:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100'
+                            }"
+                        >
+                            <span class="shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                                idx === activeIndex
+                                    ? 'bg-white/20 text-white'
+                                    : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                            }">${escapeHtml(item.tag)}</span>
+                            <span class="truncate">${escapeHtml(item.text)}</span>
+                        </button>
+                    `).join('');
+                };
+
+                const refresh = () => {
+                    const pos = textarea.selectionStart ?? textarea.value.length;
+                    const before = textarea.value.slice(0, pos);
+                    const match = before.match(/(?:^|\s)([a-zA-Z0-9_-]{2,})$/);
+                    if (!match) {
+                        hide();
+                        return;
+                    }
+                    const token = match[1];
+                    tokenRange = { start: pos - token.length, end: pos };
+                    items = buildSuggestions(token);
+                    activeIndex = 0;
+                    renderBubble();
+                };
+
+                const accept = (idx = activeIndex) => {
+                    const chosen = items[idx];
+                    if (!chosen || !tokenRange) return false;
+                    textarea.setRangeText(chosen.text, tokenRange.start, tokenRange.end, 'select');
+                    textarea.classList.add('note-quote-highlight');
+                    setTimeout(() => textarea.classList.remove('note-quote-highlight'), 550);
+                    if (typeof onChange === 'function') onChange(textarea.value);
+                    hide();
+                    return true;
+                };
+
+                listEl.addEventListener('mousedown', (e) => {
+                    const btn = e.target.closest('[data-thought-idx]');
+                    if (!btn) return;
+                    e.preventDefault();
+                    accept(Number(btn.dataset.thoughtIdx));
+                });
+
+                textarea.addEventListener('input', () => {
+                    if (typeof onChange === 'function') onChange(textarea.value);
+                    refresh();
+                });
+
+                textarea.addEventListener('click', refresh);
+                textarea.addEventListener('scroll', () => { if (!bubbleEl.classList.contains('hidden')) renderBubble(); }, { passive: true });
+
+                textarea.addEventListener('keydown', (e) => {
+                    if (bubbleEl.classList.contains('hidden') || !items.length) return;
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        activeIndex = (activeIndex + 1) % items.length;
+                        renderBubble();
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        activeIndex = (activeIndex - 1 + items.length) % items.length;
+                        renderBubble();
+                    } else if (e.key === 'Tab' || (e.key === 'Enter' && !e.shiftKey)) {
+                        e.preventDefault();
+                        accept(activeIndex);
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        hide();
+                    }
+                });
+
+                textarea.addEventListener('blur', () => {
+                    setTimeout(() => {
+                        if (document.activeElement !== textarea && !bubbleEl.contains(document.activeElement)) {
+                            hide();
+                        }
+                    }, 120);
+                });
+
+                return { refresh, hide };
             };
-            let currentMatch = null;
 
             const savedNote = localStorage.getItem(NOTE_KEY) || '';
             $('heroNoteEditor').value = savedNote;
@@ -901,54 +1109,26 @@
                 if ($('dockNoteTextarea').value !== val) $('dockNoteTextarea').value = val;
             };
 
-            const updateThoughtBubble = () => {
-                const ta = $('heroNoteEditor');
-                const pos = ta.selectionStart ?? ta.value.length;
-                const before = ta.value.slice(0, pos);
-                const match = before.match(/(?:^|\s)([a-zA-Z]{2,})$/);
-                if (match) {
-                    const token = match[1].toLowerCase();
-                    const key = Object.keys(SUGGESTIONS).find(k => k.startsWith(token) || token.startsWith(k));
-                    if (key) {
-                        const start = pos - match[1].length;
-                        currentMatch = { start, end: pos, suggestion: SUGGESTIONS[key] };
-                        $('thoughtSuggestionText').textContent = currentMatch.suggestion;
-                        $('thoughtBubble').classList.remove('hidden');
-                        return;
-                    }
-                }
-                currentMatch = null;
-                $('thoughtBubble').classList.add('hidden');
-            };
-
-            const acceptThoughtSuggestion = () => {
-                if (!currentMatch) return;
-                const ta = $('heroNoteEditor');
-                const { start, end, suggestion } = currentMatch;
-                ta.setRangeText(suggestion, start, end, 'select');
-                ta.classList.add('note-quote-highlight');
-                setTimeout(() => ta.classList.remove('note-quote-highlight'), 550);
-                currentMatch = null;
-                $('thoughtBubble').classList.add('hidden');
-                syncNotes(ta.value);
-            };
+            const noteAutocomplete = createThoughtBubbleAutocomplete({
+                textarea: $('heroNoteEditor'),
+                bubbleEl: $('thoughtBubble'),
+                listEl: $('thoughtSuggestionList'),
+                getContextItems: () => links,
+                onChange: syncNotes
+            });
 
             $('heroNotesBtn').addEventListener('click', () => {
                 $('heroNoteSpaceSection').classList.toggle('hidden');
-                $('heroNoteEditor').focus();
-                updateThoughtBubble();
-            });
-            $('closeNoteSpaceBtn').addEventListener('click', () => $('heroNoteSpaceSection').classList.add('hidden'));
-            $('acceptThoughtBtn').addEventListener('click', acceptThoughtSuggestion);
-            $('heroNoteEditor').addEventListener('input', (e) => {
-                syncNotes(e.target.value);
-                updateThoughtBubble();
-            });
-            $('heroNoteEditor').addEventListener('keydown', (e) => {
-                if (e.key === 'Tab' && currentMatch) {
-                    e.preventDefault();
-                    acceptThoughtSuggestion();
+                if (!$('heroNoteSpaceSection').classList.contains('hidden')) {
+                    $('heroNoteEditor').focus();
+                    noteAutocomplete.refresh();
+                } else {
+                    noteAutocomplete.hide();
                 }
+            });
+            $('closeNoteSpaceBtn').addEventListener('click', () => {
+                noteAutocomplete.hide();
+                $('heroNoteSpaceSection').classList.add('hidden');
             });
             $('dockNoteTextarea').addEventListener('input', (e) => syncNotes(e.target.value));
             $('downloadDockNoteBtn').addEventListener('click', () => {
